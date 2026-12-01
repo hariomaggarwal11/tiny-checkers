@@ -67,7 +67,7 @@ def v(B,W,V,sd):
    l=m&-m;s=l.bit_length()-1;m^=l;n+=1;t=s if sg>0 else 31-s
    if V>>s&1:a+=130*sg;o+=sg*Q[t]
    else:a+=100*sg;o+=sg*P[t]
- s=a+o+a*(24-n)//96
+ s=a+o+int(a*(24-n)/96)
  return s if sd==0 else -s
 def c(cp,V):
  r=0;m=cp
@@ -106,10 +106,11 @@ def s(B,W,V,sd,dp,al,be,qu,pl):
  ss=bs+pl if bs>Z-128 else bs-pl if bs<-Z+128 else bs;T[k]=(dp,ss,2 if bs<=a0 else 1 if bs>=be else 0,bm)
  return bs
 def y(B,W,V,sd,qu,gp,lg):
+ T.clear();H[:]=[0]*2048
  if len(lg)==1:return lg[0]
  mv=g(B,W,V,sd);bs=mv[0]
  for dp in range(1,11):
-  C[0]=0;C[1]=8000 if dp>1 else 0;C[2]=0;al=-Z-1;cur=None;cs=-Z;od=[]
+  C[0]=0;C[1]=8000;C[2]=0;al=-Z-1;cur=None;cs=-Z;od=[]
   for x in mv:
    B2,W2,V2,ns=a(B,W,V,sd,x);sc=-s(B2,W2,V2,ns,dp-1,-Z-1,-al,0 if x[2] else qu+1,1)
    if C[2]:break
